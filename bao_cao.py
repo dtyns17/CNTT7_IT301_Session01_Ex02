@@ -1,10 +1,5 @@
-"""Báo cáo doanh thu cuối ngày của gian hàng trên Shopee, có đếm số bước."""
-
-# Quy ước đếm: mỗi dòng lệnh được thực hiện là một bước (như bài đọc Lesson 02).
-
 
 def total_revenue(orders):
-    # Tổng tiền các đơn; trả về (tổng tiền, số bước)
     steps = 1
     total = 0
     for order in orders:
@@ -13,21 +8,17 @@ def total_revenue(orders):
     steps += 1
     return total, steps
 
-
 def count_big_orders(orders, threshold):
-    # Đếm đơn có giá trị từ threshold trở lên; trả về (số đơn, số bước)
-    steps = 1            # count = 0
+    steps = 1           
     count = 0
     for order in orders:
         steps += 1
         if order["amount"] >= threshold:
             count += 1
             steps += 1
-    steps += 1           # return
+    steps += 1           
     return count, steps
 
-
-# Big-O thời gian của hai hàm, ghi trong tài liệu kỹ thuật của nhóm
 COMPLEXITY = {
     "total_revenue": "O(n)",
     "count_big_orders": "O(n)",
